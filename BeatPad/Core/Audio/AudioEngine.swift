@@ -15,8 +15,10 @@ final class AudioEngine: ObservableObject {
     @Published private(set) var currentSide: PackSide = .sideA
 
     private let engine = AVAudioEngine()
+    private let padMixer = AVAudioMixerNode()
     private let varispeedNode = AVAudioUnitVarispeed()
     private let renderFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(AppConfig.sampleRate), channels: 2, interleaved: false)!
+    private let engineLock = NSLock()
     private var loopPlayers: [Int: AVAudioPlayerNode] = [:]
     private var oneShotPool: [AVAudioPlayerNode] = []
     private var nextOneShotVoice = 0
@@ -69,6 +71,7 @@ final class AudioEngine: ObservableObject {
     private func setupAudioGraph() {
         let nodes = PCMBufferDecoder.configureAudioGraph(
             engine: engine,
+            padMixer: padMixer,
             varispeed: varispeedNode,
             format: renderFormat,
             oneShotPoolSize: oneShotPoolSize,
@@ -79,9 +82,22 @@ final class AudioEngine: ObservableObject {
         oneShotPool = nodes.oneShots
     }
 
-    private func ensureEngineRunning() {
-        if !engine.isRunning {
-            try? engine.start()
+    @discardableResult
+    private func ensureEngineRunning() -> Bool {
+        engineLock.lock()
+        defer { engineLock.unlock() }
+        if engine.isRunning { return true }
+        let session = AVAudioSession.sharedInstance()
+        if session.category != .playback && session.category != .playAndRecord {
+            try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        }
+        try? session.setActive(true)
+        engine.prepare()
+        do {
+            try engine.start()
+            return engine.isRunning
+        } catch {
+            return false
         }
     }
 
@@ -167,7 +183,9 @@ final class AudioEngine: ObservableObject {
     }
 
     func pauseAll() {
+        engineLock.lock()
         engine.pause()
+        engineLock.unlock()
         masterClock.stop()
     }
 
@@ -244,27 +262,25 @@ final class AudioEngine: ObservableObject {
             return decoded
         }
         guard let buffer else { return }
-        ensureEngineRunning()
-        let player = isAccent ? metroHighPlayer : metroLowPlayer
-        player.stop()
-        player.volume = 0.75
-        player.scheduleBuffer(buffer, at: nil, options: [], completionHandler: nil)
-        player.play()
+        _ = scheduleAndPlay(isAccent ? metroHighPlayer : metroLowPlayer, buffer: buffer, volume: 0.75)
     }
 
     func releaseEngine() {
         masterClock.stop()
         stopAll()
+        engineLock.lock()
         engine.stop()
+        engineLock.unlock()
     }
 
     private func triggerOneShot(buffer: AVAudioPCMBuffer) {
         guard !oneShotPool.isEmpty else { return }
-        let voice = oneShotPool[nextOneShotVoice]
-        nextOneShotVoice = (nextOneShotVoice + 1) % oneShotPool.count
-        voice.stop()
-        voice.scheduleBuffer(buffer, at: nil, options: [], completionHandler: nil)
-        voice.play()
+        let voice = stateQueue.sync { () -> AVAudioPlayerNode in
+            let node = oneShotPool[nextOneShotVoice]
+            nextOneShotVoice = (nextOneShotVoice + 1) % oneShotPool.count
+            return node
+        }
+        _ = scheduleAndPlay(voice, buffer: buffer)
     }
 
     private func triggerPendingLoopsOnBarBoundary() {
@@ -283,14 +299,33 @@ final class AudioEngine: ObservableObject {
     }
 
     private func startLoopPlayer(index: Int, buffer: AVAudioPCMBuffer) {
-        guard let player = loopPlayers[index] else { return }
-        ensureEngineRunning()
-        player.stop()
-        player.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
-        player.play()
+        guard let player = loopPlayers[index],
+              scheduleAndPlay(player, buffer: buffer, options: .loops) else {
+            return
+        }
         DispatchQueue.main.async { [weak self] in
             self?.activeLoops.insert(index)
         }
+    }
+
+    @discardableResult
+    private func scheduleAndPlay(
+        _ player: AVAudioPlayerNode,
+        buffer: AVAudioPCMBuffer,
+        options: AVAudioPlayerNodeBufferOptions = [],
+        volume: Float = 1.0
+    ) -> Bool {
+        guard buffer.frameLength > 0,
+              player.engine === engine,
+              !engine.outputConnectionPoints(for: player, outputBus: 0).isEmpty,
+              ensureEngineRunning() else {
+            return false
+        }
+        player.stop()
+        player.volume = volume
+        player.scheduleBuffer(buffer, at: nil, options: options, completionHandler: nil)
+        player.play()
+        return true
     }
 
     private func bufferForPad(_ index: Int, side: PackSide) -> AVAudioPCMBuffer? {

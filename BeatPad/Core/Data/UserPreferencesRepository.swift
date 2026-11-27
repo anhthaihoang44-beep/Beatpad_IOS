@@ -52,7 +52,7 @@ final class UserPreferencesRepository: ObservableObject {
         }
         let storedLatency = defaults.integer(forKey: Keys.latencyOffsetMs)
         self.latencyOffsetMs = min(100, max(-100, storedLatency))
-        self.appLanguage = defaults.string(forKey: Keys.appLanguage) ?? "SYSTEM"
+        self.appLanguage = defaults.string(forKey: Keys.appLanguage) ?? "en"
     }
 
     func lessonStars(for lessonId: String) -> Int {

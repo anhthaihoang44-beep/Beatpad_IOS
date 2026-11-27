@@ -110,20 +110,29 @@ enum PCMBufferDecoder {
 
     static func configureAudioGraph(
         engine: AVAudioEngine,
+        padMixer: AVAudioMixerNode,
         varispeed: AVAudioUnitVarispeed,
         format: AVAudioFormat,
         oneShotPoolSize: Int,
         metroHigh: AVAudioPlayerNode,
         metroLow: AVAudioPlayerNode
     ) -> (loops: [Int: AVAudioPlayerNode], oneShots: [AVAudioPlayerNode]) {
+        engine.attach(padMixer)
         engine.attach(varispeed)
-        engine.connect(varispeed, to: engine.mainMixerNode, format: format)
+        engine.connect(padMixer, to: varispeed, fromBus: 0, toBus: 0, format: format)
+        engine.connect(
+            varispeed,
+            to: engine.mainMixerNode,
+            fromBus: 0,
+            toBus: engine.mainMixerNode.nextAvailableInputBus,
+            format: format
+        )
 
         var loopPlayers: [Int: AVAudioPlayerNode] = [:]
         for pad in 0..<AppConfig.numPads {
             let player = AVAudioPlayerNode()
             engine.attach(player)
-            engine.connect(player, to: varispeed, format: format)
+            engine.connect(player, to: padMixer, fromBus: 0, toBus: padMixer.nextAvailableInputBus, format: format)
             loopPlayers[pad] = player
         }
 
@@ -131,14 +140,26 @@ enum PCMBufferDecoder {
         for _ in 0..<oneShotPoolSize {
             let player = AVAudioPlayerNode()
             engine.attach(player)
-            engine.connect(player, to: varispeed, format: format)
+            engine.connect(player, to: padMixer, fromBus: 0, toBus: padMixer.nextAvailableInputBus, format: format)
             oneShotPool.append(player)
         }
 
         engine.attach(metroHigh)
         engine.attach(metroLow)
-        engine.connect(metroHigh, to: engine.mainMixerNode, format: format)
-        engine.connect(metroLow, to: engine.mainMixerNode, format: format)
+        engine.connect(
+            metroHigh,
+            to: engine.mainMixerNode,
+            fromBus: 0,
+            toBus: engine.mainMixerNode.nextAvailableInputBus,
+            format: format
+        )
+        engine.connect(
+            metroLow,
+            to: engine.mainMixerNode,
+            fromBus: 0,
+            toBus: engine.mainMixerNode.nextAvailableInputBus,
+            format: format
+        )
         engine.prepare()
         return (loopPlayers, oneShotPool)
     }

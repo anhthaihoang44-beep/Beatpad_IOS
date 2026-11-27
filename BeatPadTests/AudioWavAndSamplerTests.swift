@@ -1,7 +1,71 @@
 import XCTest
+import AVFoundation
 @testable import BeatPad
 
 final class AudioWavAndSamplerTests: XCTestCase {
+    func testAudioGraphConnectsAllPadAndOneShotVoices() {
+        let engine = AVAudioEngine()
+        let padMixer = AVAudioMixerNode()
+        let varispeed = AVAudioUnitVarispeed()
+        let metroHigh = AVAudioPlayerNode()
+        let metroLow = AVAudioPlayerNode()
+        let format = AVAudioFormat(
+            commonFormat: .pcmFormatFloat32,
+            sampleRate: Double(AppConfig.sampleRate),
+            channels: 2,
+            interleaved: false
+        )!
+
+        let nodes = PCMBufferDecoder.configureAudioGraph(
+            engine: engine,
+            padMixer: padMixer,
+            varispeed: varispeed,
+            format: format,
+            oneShotPoolSize: 16,
+            metroHigh: metroHigh,
+            metroLow: metroLow
+        )
+
+        XCTAssertEqual(nodes.loops.count, AppConfig.numPads)
+        XCTAssertEqual(nodes.oneShots.count, 16)
+        for (_, player) in nodes.loops {
+            XCTAssertFalse(engine.outputConnectionPoints(for: player, outputBus: 0).isEmpty)
+        }
+        for voice in nodes.oneShots {
+            XCTAssertFalse(engine.outputConnectionPoints(for: voice, outputBus: 0).isEmpty)
+        }
+        XCTAssertFalse(engine.outputConnectionPoints(for: padMixer, outputBus: 0).isEmpty)
+        XCTAssertFalse(engine.outputConnectionPoints(for: varispeed, outputBus: 0).isEmpty)
+        XCTAssertFalse(engine.outputConnectionPoints(for: metroHigh, outputBus: 0).isEmpty)
+        XCTAssertFalse(engine.outputConnectionPoints(for: metroLow, outputBus: 0).isEmpty)
+    }
+
+    func testDefaultLanguageIsEnglish() {
+        let suiteName = "test.beatpad.prefs.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let prefs = UserPreferencesRepository(defaults: defaults)
+        XCTAssertEqual(prefs.appLanguage, "en")
+        XCTAssertEqual(L10n.string("play", language: prefs.appLanguage), "Play")
+    }
+
+    func testAudioEnginePreloadAndTriggerAllPadsDoesNotCrash() async {
+        guard let pack = AssetPackRepository().getPack(packId: "trap") else {
+            XCTFail("Expected trap pack to exist in app bundle")
+            return
+        }
+        let engine = AudioEngine()
+        defer { engine.releaseEngine() }
+        let ok = await engine.preload(pack: pack)
+        XCTAssertTrue(ok)
+        engine.setQuantizeEnabled(false)
+        for pad in pack.pads {
+            engine.onPadDown(index: pad.index)
+        }
+        engine.playMetronomeTick(isAccent: true)
+    }
+
     func testTimelineMixLengthCalculation() {
         let durations: [String: Int64] = [
             "0_SIDE_A": 500,
