@@ -1,13 +1,54 @@
 "app_name" = "BeatPad";
 "app_subtitle" = "Launchpad & Tạo Beat Điện Tử";
-"play" = "Chơi nhạc";
-"library" = "Gói âm thanh";
-"learn" = "Học tập";
-"my_tracks" = "Bản thu";
-"settings" = "Cài đặt";
-"bpm" = "Nhịp độ";
-"record" = "Ghi âm";
-"sync" = "Căn nhịp";
-"loop" = "Vòng lặp";
+"play" = "Chơi Nhạc";
+"library" = "Gói Âm";
+"learn" = "Học Tập";
+"my_tracks" = "Bản Thu";
+"settings" = "Cài Đặt";
+"bpm" = "Nhịp Độ";
+"record" = "Ghi Âm";
+"sync" = "Căn Nhịp";
+"loop" = "Vòng Lặp";
 "side_a" = "Trang A";
 "side_b" = "Trang B";
+
+"mode_sequencer" = "Bộ Lập Nhịp";
+"swing_label" = "Độ Nảy";
+"metronome_label" = "Máy Đếm Nhịp";
+
+"packs_title" = "Gói Âm Thanh";
+"packs_subtitle" = "Bộ Âm Thanh Gốc BeatPad Studio";
+
+"learn_title" = "Chế Độ Học";
+"learn_subtitle" = "Đánh theo ánh đèn neon & làm chủ nhịp điệu";
+"start_lesson" = "Bắt Đầu Học";
+"hit_perfect" = "HOÀN HẢO!";
+"hit_good" = "TỐT";
+"hit_miss" = "TRƯỢT";
+"lesson_complete" = "Hoàn Thành Bài Học!";
+"retry" = "Thử Lại";
+"continue_btn" = "Tiếp Tục";
+
+"mic_sampler_title" = "Thu Âm Beatbox Mic";
+"mic_permission_needed" = "Cần quyền truy cập micro để thu âm thanh tùy chỉnh.";
+"grant_permission" = "Cấp Quyền";
+"mic_assign_to" = "Gán Vào Phím:";
+
+"tracks_title" = "Bản Thu Của Tôi";
+"no_tracks_message" = "Nhấn nút Ghi Âm Đỏ trên bảng phím để lưu bản phối WAV chất lượng cao.";
+"rename_track" = "Đổi Tên Bản Thu";
+"delete_track" = "Xóa Bản Thu";
+"delete_confirm" = "Bạn có chắc chắn muốn xóa bản thu này không?";
+
+"settings_title" = "Cài Đặt";
+"latency_calibration" = "Hiệu Chỉnh Độ Trễ Âm Thanh";
+"latency_desc" = "Điều chỉnh độ lệch phát lại để khớp với loa hoặc tai nghe của bạn.";
+"test_click" = "Thử Tiếng Click";
+"haptics_title" = "Phản Hồi Rung";
+"haptics_desc" = "Rung nhẹ khi chạm phím nhạc";
+"language_title" = "Ngôn Ngữ";
+"about_title" = "Giới Thiệu BeatPad";
+
+"cancel" = "Hủy";
+"save" = "Lưu";
+"delete" = "Xóa";

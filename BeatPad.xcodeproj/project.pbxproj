@@ -7,25 +7,134 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9A0000112900000100000001 /* BeatPadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000012900000100000001 /* BeatPadApp.swift */; };
-		9A0000122900000100000001 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000022900000100000001 /* AudioEngine.swift */; };
-		9A0000132900000100000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000032900000100000001 /* MainTabView.swift */; };
-		9A0000142900000100000001 /* LaunchpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000042900000100000001 /* LaunchpadView.swift */; };
-		9A0000152900000100000001 /* SequencerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000052900000100000001 /* SequencerView.swift */; };
+		5543AD00C87717E6E6B54EF5 /* samples in Resources */ = {isa = PBXBuildFile; fileRef = 3ACDFC769F5C28CC9768F152 /* samples */; };
+		2BD69EAF9410F994E7097467 /* packs in Resources */ = {isa = PBXBuildFile; fileRef = 9B4DEAAE18EB73EE000AFC3C /* packs */; };
+		83D4BA5E92878D5D0BD911E8 /* lessons in Resources */ = {isa = PBXBuildFile; fileRef = CAF3C99E38A01FA7E71DE209 /* lessons */; };
+		70CDD8EC9B20876F085261AC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 64A56EB63D82794EC9359ED0 /* Localizable.strings */; };
+		F4E26ED045DEFCA7F4E41D1A /* BeatPadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD6EDF4E0D38377DF355838 /* BeatPadApp.swift */; };
+		68956E5B4F1BC62DC773CB8A /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5976F7F4D6383DFEAEC0671B /* AudioEngine.swift */; };
+		E8E4A372FE0E343115432B71 /* AudioEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A650466F3697A6D9738536 /* AudioEngineProtocol.swift */; };
+		8837BE65A2F996F3B5B03A48 /* AudioRecordSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA38F21DD5A65C9144A0973 /* AudioRecordSampler.swift */; };
+		4DF51CD368FB570D0B8D04E1 /* AudioRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1C731393BD999DC33906AB /* AudioRenderer.swift */; };
+		1958567CFFD2CBA2C8B23151 /* MasterClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2A589AF52A1158406A86BA /* MasterClock.swift */; };
+		FC8181E9C4DA64B73659B93C /* Quantizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21BD3C05E1F981FBD59A17EA /* Quantizer.swift */; };
+		F6F18A11F53543145340AF9C /* StepTimingUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE083AEE4DBDEF84DD2B4F2C /* StepTimingUtils.swift */; };
+		1077428F830C86E048E351C4 /* WavUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CEF7803F8EFAD367A5A293 /* WavUtils.swift */; };
+		70C12662F2E24660FA4098F5 /* WaveformUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA0C05A6C8062A6A18E93D3 /* WaveformUtil.swift */; };
+		148B6BD600AB356997FD52B0 /* BackupRestoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B33096D3FC80CEC25D98C2 /* BackupRestoreManager.swift */; };
+		9C3800C0E53200C906391D61 /* CustomPackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E992C273B3572ABD1F6F278 /* CustomPackManager.swift */; };
+		083AD114F958C980AC29681A /* LessonRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6E1024F35A905068F7B295 /* LessonRepository.swift */; };
+		3A3994C15AAFE2FACA8C5C5F /* PackRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA64C9239862D5FCD7C8C263 /* PackRepository.swift */; };
+		684AF05EE8CF923CD4C1CE93 /* TrackRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DFED5D51EF5B582B4FEAF0 /* TrackRepository.swift */; };
+		DB6273072725CBE8234E9818 /* UserPreferencesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42372D5674089CB9C93FC250 /* UserPreferencesRepository.swift */; };
+		4AEB6FBE067D5470732D1E22 /* ZipArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7E8641AF925016E6CA37D9 /* ZipArchive.swift */; };
+		63D4A3C4DD94C0C6A369A889 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B1FD579C97BBF7C3FD754A1 /* AppConfig.swift */; };
+		63FA41A594AD7900EE39C1F0 /* SequencerAndLessonModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF980088CDC632D1A219CA7 /* SequencerAndLessonModels.swift */; };
+		BFD67C30B24FC9664AED1912 /* SoundPackModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A3EC10B83C2870F5A50410 /* SoundPackModels.swift */; };
+		6DD6117337AF07362DCC990F /* LaunchpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075683C5BF64684E89BE4252 /* LaunchpadView.swift */; };
+		D0488E929FD4230478C57DE1 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FFF64C9C1B5C917B6BAC213 /* MainTabView.swift */; };
+		8D0DC4F96A9FD083836E0C96 /* SequencerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E157C9745A784238E86869AB /* SequencerView.swift */; };
+		CA9C6242189EF683E5AED94F /* LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7305F3DFB77EBEF2C85BDE00 /* LearnView.swift */; };
+		8A86860CB254750D689696E4 /* LearnViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3EFC7F4E04162B6BE6C9EF /* LearnViewModel.swift */; };
+		CD3B57817A9B86A3266BEE05 /* LessonArenaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3531907AA296F3ACB29CBE46 /* LessonArenaView.swift */; };
+		09A94FEC9986E4B6764F4054 /* LessonArenaViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCA98B500BB9601BE994CC9 /* LessonArenaViewModel.swift */; };
+		09854B8608EDA2E4ACC7B4E3 /* LessonComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BF86DB8CAFA7020A89C27EA /* LessonComponents.swift */; };
+		F6B4FD1B5B39D49A7670E2A2 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B24F3E758ED472E9F29D8B /* LibraryView.swift */; };
+		B6BE524D138BBFB33F6BE0B6 /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4C979930C1BB34F937D1CA /* LibraryViewModel.swift */; };
+		5B7B22561FDECB1ADF44323E /* LoopComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AB73A35DA4502BC0BB7021 /* LoopComponents.swift */; };
+		FA365E868070AC6D19E69F38 /* LoopEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8AC44E1FCE9F4562C71C67 /* LoopEditorViewModel.swift */; };
+		53DF15C6F12AC796E755AC18 /* ControlRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4762E82B21E299524D8BFA60 /* ControlRowView.swift */; };
+		9ED09DC554079F5725731D2E /* PadGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB48FE88C57DD78B74AA6A6F /* PadGridView.swift */; };
+		835F38538EBA9249F9BBEC52 /* PadViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8030CA5F9498CDE6CA78F9C /* PadViewModel.swift */; };
+		7CE33103B90A7E9E9101D6A6 /* RecordingSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104D963F96B9DC7599B30767 /* RecordingSheets.swift */; };
+		A9506006AF1D2E984E3C40ED /* SamplerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90513C573B0FCB9A7372E03E /* SamplerSheetView.swift */; };
+		6241D5FB9EE1231B0A5C6BC1 /* WaveformTrimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2990584F4AD2C6A29C7B9D27 /* WaveformTrimView.swift */; };
+		BADAA15B1A16E8415E878E01 /* SettingsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39A4B7F7DA6E943ACA44F7EC /* SettingsComponents.swift */; };
+		D4357EAF442D13FDB3115BCF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B1E673E9E2D405AB45C2FD /* SettingsView.swift */; };
+		FACF5C78568964816CBF09BD /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974B88A434B6E10864861776 /* SettingsViewModel.swift */; };
+		D1B58B881085A7FEDC6F1128 /* TracksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14F006F8752A3F5C1C1725CF /* TracksView.swift */; };
+		7E7E40BB099665895EC084D3 /* TracksViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37279FB3C074E6EE9451305 /* TracksViewModel.swift */; };
+		1CD41C5FC920C36CDDBC9783 /* AudioWavAndSamplerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC768EACE87289D02573CD8F /* AudioWavAndSamplerTests.swift */; };
+		34A150710C0C9D33643889EE /* PackAndLessonRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9DBEDAA359EC8882CA6A6F /* PackAndLessonRepositoryTests.swift */; };
+		D95DB04DC75B6E34F21D54A6 /* QuantizerAndTimingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FC73A11FF0B7C6DDCD9966 /* QuantizerAndTimingTests.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		CB6C1EF7AC672B531104452D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9A0000002900000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A0000022900000100000001;
+			remoteInfo = BeatPad;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		97B90C36349A0C70910BFA5D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = BeatPad/Info.plist; sourceTree = "<group>"; };
 		9A0000072900000100000001 /* BeatPad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeatPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9A0000012900000100000001 /* BeatPadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatPadApp.swift; sourceTree = "<group>"; };
-		9A0000022900000100000001 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
-		9A0000032900000100000001 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
-		9A0000042900000100000001 /* LaunchpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchpadView.swift; sourceTree = "<group>"; };
-		9A0000052900000100000001 /* SequencerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequencerView.swift; sourceTree = "<group>"; };
-		9A0000062900000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F5823FE6494C64D0294E9F32 /* BeatPadTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeatPadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3ACDFC769F5C28CC9768F152 /* samples */ = {isa = PBXFileReference; lastKnownFileType = folder; name = samples; path = BeatPad/samples; sourceTree = "<group>"; };
+		9B4DEAAE18EB73EE000AFC3C /* packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = packs; path = BeatPad/packs; sourceTree = "<group>"; };
+		CAF3C99E38A01FA7E71DE209 /* lessons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lessons; path = BeatPad/lessons; sourceTree = "<group>"; };
+		6892A9B89F5610D21981E436 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = BeatPad/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E723528610B06B25C52D2C63 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = BeatPad/vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BDD6EDF4E0D38377DF355838 /* BeatPadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BeatPadApp.swift; path = BeatPad/App/BeatPadApp.swift; sourceTree = "<group>"; };
+		5976F7F4D6383DFEAEC0671B /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioEngine.swift; path = BeatPad/Core/Audio/AudioEngine.swift; sourceTree = "<group>"; };
+		85A650466F3697A6D9738536 /* AudioEngineProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioEngineProtocol.swift; path = BeatPad/Core/Audio/AudioEngineProtocol.swift; sourceTree = "<group>"; };
+		1AA38F21DD5A65C9144A0973 /* AudioRecordSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioRecordSampler.swift; path = BeatPad/Core/Audio/AudioRecordSampler.swift; sourceTree = "<group>"; };
+		BD1C731393BD999DC33906AB /* AudioRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioRenderer.swift; path = BeatPad/Core/Audio/AudioRenderer.swift; sourceTree = "<group>"; };
+		BE2A589AF52A1158406A86BA /* MasterClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MasterClock.swift; path = BeatPad/Core/Audio/MasterClock.swift; sourceTree = "<group>"; };
+		21BD3C05E1F981FBD59A17EA /* Quantizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Quantizer.swift; path = BeatPad/Core/Audio/Quantizer.swift; sourceTree = "<group>"; };
+		AE083AEE4DBDEF84DD2B4F2C /* StepTimingUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StepTimingUtils.swift; path = BeatPad/Core/Audio/StepTimingUtils.swift; sourceTree = "<group>"; };
+		E8CEF7803F8EFAD367A5A293 /* WavUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WavUtils.swift; path = BeatPad/Core/Audio/WavUtils.swift; sourceTree = "<group>"; };
+		4EA0C05A6C8062A6A18E93D3 /* WaveformUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformUtil.swift; path = BeatPad/Core/Audio/WaveformUtil.swift; sourceTree = "<group>"; };
+		F2B33096D3FC80CEC25D98C2 /* BackupRestoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BackupRestoreManager.swift; path = BeatPad/Core/Data/BackupRestoreManager.swift; sourceTree = "<group>"; };
+		3E992C273B3572ABD1F6F278 /* CustomPackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CustomPackManager.swift; path = BeatPad/Core/Data/CustomPackManager.swift; sourceTree = "<group>"; };
+		7C6E1024F35A905068F7B295 /* LessonRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LessonRepository.swift; path = BeatPad/Core/Data/LessonRepository.swift; sourceTree = "<group>"; };
+		CA64C9239862D5FCD7C8C263 /* PackRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PackRepository.swift; path = BeatPad/Core/Data/PackRepository.swift; sourceTree = "<group>"; };
+		52DFED5D51EF5B582B4FEAF0 /* TrackRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackRepository.swift; path = BeatPad/Core/Data/TrackRepository.swift; sourceTree = "<group>"; };
+		42372D5674089CB9C93FC250 /* UserPreferencesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserPreferencesRepository.swift; path = BeatPad/Core/Data/UserPreferencesRepository.swift; sourceTree = "<group>"; };
+		CC7E8641AF925016E6CA37D9 /* ZipArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ZipArchive.swift; path = BeatPad/Core/Data/ZipArchive.swift; sourceTree = "<group>"; };
+		6B1FD579C97BBF7C3FD754A1 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppConfig.swift; path = BeatPad/Core/Models/AppConfig.swift; sourceTree = "<group>"; };
+		6DF980088CDC632D1A219CA7 /* SequencerAndLessonModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SequencerAndLessonModels.swift; path = BeatPad/Core/Models/SequencerAndLessonModels.swift; sourceTree = "<group>"; };
+		29A3EC10B83C2870F5A50410 /* SoundPackModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SoundPackModels.swift; path = BeatPad/Core/Models/SoundPackModels.swift; sourceTree = "<group>"; };
+		075683C5BF64684E89BE4252 /* LaunchpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LaunchpadView.swift; path = BeatPad/Presentation/LaunchpadView.swift; sourceTree = "<group>"; };
+		2FFF64C9C1B5C917B6BAC213 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MainTabView.swift; path = BeatPad/Presentation/MainTabView.swift; sourceTree = "<group>"; };
+		E157C9745A784238E86869AB /* SequencerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SequencerView.swift; path = BeatPad/Presentation/SequencerView.swift; sourceTree = "<group>"; };
+		7305F3DFB77EBEF2C85BDE00 /* LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LearnView.swift; path = BeatPad/Presentation/Learn/LearnView.swift; sourceTree = "<group>"; };
+		3F3EFC7F4E04162B6BE6C9EF /* LearnViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LearnViewModel.swift; path = BeatPad/Presentation/Learn/LearnViewModel.swift; sourceTree = "<group>"; };
+		3531907AA296F3ACB29CBE46 /* LessonArenaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LessonArenaView.swift; path = BeatPad/Presentation/Learn/LessonArenaView.swift; sourceTree = "<group>"; };
+		EBCA98B500BB9601BE994CC9 /* LessonArenaViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LessonArenaViewModel.swift; path = BeatPad/Presentation/Learn/LessonArenaViewModel.swift; sourceTree = "<group>"; };
+		6BF86DB8CAFA7020A89C27EA /* LessonComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LessonComponents.swift; path = BeatPad/Presentation/Learn/LessonComponents.swift; sourceTree = "<group>"; };
+		07B24F3E758ED472E9F29D8B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryView.swift; path = BeatPad/Presentation/Library/LibraryView.swift; sourceTree = "<group>"; };
+		5A4C979930C1BB34F937D1CA /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryViewModel.swift; path = BeatPad/Presentation/Library/LibraryViewModel.swift; sourceTree = "<group>"; };
+		C7AB73A35DA4502BC0BB7021 /* LoopComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LoopComponents.swift; path = BeatPad/Presentation/Loop/LoopComponents.swift; sourceTree = "<group>"; };
+		EC8AC44E1FCE9F4562C71C67 /* LoopEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LoopEditorViewModel.swift; path = BeatPad/Presentation/Loop/LoopEditorViewModel.swift; sourceTree = "<group>"; };
+		4762E82B21E299524D8BFA60 /* ControlRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ControlRowView.swift; path = BeatPad/Presentation/Pads/ControlRowView.swift; sourceTree = "<group>"; };
+		FB48FE88C57DD78B74AA6A6F /* PadGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PadGridView.swift; path = BeatPad/Presentation/Pads/PadGridView.swift; sourceTree = "<group>"; };
+		A8030CA5F9498CDE6CA78F9C /* PadViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PadViewModel.swift; path = BeatPad/Presentation/Pads/PadViewModel.swift; sourceTree = "<group>"; };
+		104D963F96B9DC7599B30767 /* RecordingSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecordingSheets.swift; path = BeatPad/Presentation/Pads/RecordingSheets.swift; sourceTree = "<group>"; };
+		90513C573B0FCB9A7372E03E /* SamplerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SamplerSheetView.swift; path = BeatPad/Presentation/Sampler/SamplerSheetView.swift; sourceTree = "<group>"; };
+		2990584F4AD2C6A29C7B9D27 /* WaveformTrimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformTrimView.swift; path = BeatPad/Presentation/Sampler/WaveformTrimView.swift; sourceTree = "<group>"; };
+		39A4B7F7DA6E943ACA44F7EC /* SettingsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsComponents.swift; path = BeatPad/Presentation/Settings/SettingsComponents.swift; sourceTree = "<group>"; };
+		F0B1E673E9E2D405AB45C2FD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = BeatPad/Presentation/Settings/SettingsView.swift; sourceTree = "<group>"; };
+		974B88A434B6E10864861776 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsViewModel.swift; path = BeatPad/Presentation/Settings/SettingsViewModel.swift; sourceTree = "<group>"; };
+		14F006F8752A3F5C1C1725CF /* TracksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TracksView.swift; path = BeatPad/Presentation/Tracks/TracksView.swift; sourceTree = "<group>"; };
+		D37279FB3C074E6EE9451305 /* TracksViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TracksViewModel.swift; path = BeatPad/Presentation/Tracks/TracksViewModel.swift; sourceTree = "<group>"; };
+		BC768EACE87289D02573CD8F /* AudioWavAndSamplerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioWavAndSamplerTests.swift; path = BeatPadTests/AudioWavAndSamplerTests.swift; sourceTree = "<group>"; };
+		5B9DBEDAA359EC8882CA6A6F /* PackAndLessonRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PackAndLessonRepositoryTests.swift; path = BeatPadTests/PackAndLessonRepositoryTests.swift; sourceTree = "<group>"; };
+		93FC73A11FF0B7C6DDCD9966 /* QuantizerAndTimingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuantizerAndTimingTests.swift; path = BeatPadTests/QuantizerAndTimingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		9A0000052900000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		248B5A02F63F99595BFF5B2D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -39,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				9A0000092900000100000001 /* BeatPad */,
+				ECCFD14D78ABF66D06088BBD /* BeatPadTests */,
 				9A00000A2900000100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -46,20 +156,73 @@
 		9A0000092900000100000001 /* BeatPad */ = {
 			isa = PBXGroup;
 			children = (
-				9A0000012900000100000001 /* BeatPadApp.swift */,
-				9A0000022900000100000001 /* AudioEngine.swift */,
-				9A0000032900000100000001 /* MainTabView.swift */,
-				9A0000042900000100000001 /* LaunchpadView.swift */,
-				9A0000052900000100000001 /* SequencerView.swift */,
-				9A0000062900000100000001 /* Info.plist */,
+				97B90C36349A0C70910BFA5D /* Info.plist */,
+				64A56EB63D82794EC9359ED0 /* Localizable.strings */,
+				3ACDFC769F5C28CC9768F152 /* samples */,
+				9B4DEAAE18EB73EE000AFC3C /* packs */,
+				CAF3C99E38A01FA7E71DE209 /* lessons */,
+				BDD6EDF4E0D38377DF355838 /* BeatPad/App/BeatPadApp.swift */,
+				5976F7F4D6383DFEAEC0671B /* BeatPad/Core/Audio/AudioEngine.swift */,
+				85A650466F3697A6D9738536 /* BeatPad/Core/Audio/AudioEngineProtocol.swift */,
+				1AA38F21DD5A65C9144A0973 /* BeatPad/Core/Audio/AudioRecordSampler.swift */,
+				BD1C731393BD999DC33906AB /* BeatPad/Core/Audio/AudioRenderer.swift */,
+				BE2A589AF52A1158406A86BA /* BeatPad/Core/Audio/MasterClock.swift */,
+				21BD3C05E1F981FBD59A17EA /* BeatPad/Core/Audio/Quantizer.swift */,
+				AE083AEE4DBDEF84DD2B4F2C /* BeatPad/Core/Audio/StepTimingUtils.swift */,
+				E8CEF7803F8EFAD367A5A293 /* BeatPad/Core/Audio/WavUtils.swift */,
+				4EA0C05A6C8062A6A18E93D3 /* BeatPad/Core/Audio/WaveformUtil.swift */,
+				F2B33096D3FC80CEC25D98C2 /* BeatPad/Core/Data/BackupRestoreManager.swift */,
+				3E992C273B3572ABD1F6F278 /* BeatPad/Core/Data/CustomPackManager.swift */,
+				7C6E1024F35A905068F7B295 /* BeatPad/Core/Data/LessonRepository.swift */,
+				CA64C9239862D5FCD7C8C263 /* BeatPad/Core/Data/PackRepository.swift */,
+				52DFED5D51EF5B582B4FEAF0 /* BeatPad/Core/Data/TrackRepository.swift */,
+				42372D5674089CB9C93FC250 /* BeatPad/Core/Data/UserPreferencesRepository.swift */,
+				CC7E8641AF925016E6CA37D9 /* BeatPad/Core/Data/ZipArchive.swift */,
+				6B1FD579C97BBF7C3FD754A1 /* BeatPad/Core/Models/AppConfig.swift */,
+				6DF980088CDC632D1A219CA7 /* BeatPad/Core/Models/SequencerAndLessonModels.swift */,
+				29A3EC10B83C2870F5A50410 /* BeatPad/Core/Models/SoundPackModels.swift */,
+				075683C5BF64684E89BE4252 /* BeatPad/Presentation/LaunchpadView.swift */,
+				2FFF64C9C1B5C917B6BAC213 /* BeatPad/Presentation/MainTabView.swift */,
+				E157C9745A784238E86869AB /* BeatPad/Presentation/SequencerView.swift */,
+				7305F3DFB77EBEF2C85BDE00 /* BeatPad/Presentation/Learn/LearnView.swift */,
+				3F3EFC7F4E04162B6BE6C9EF /* BeatPad/Presentation/Learn/LearnViewModel.swift */,
+				3531907AA296F3ACB29CBE46 /* BeatPad/Presentation/Learn/LessonArenaView.swift */,
+				EBCA98B500BB9601BE994CC9 /* BeatPad/Presentation/Learn/LessonArenaViewModel.swift */,
+				6BF86DB8CAFA7020A89C27EA /* BeatPad/Presentation/Learn/LessonComponents.swift */,
+				07B24F3E758ED472E9F29D8B /* BeatPad/Presentation/Library/LibraryView.swift */,
+				5A4C979930C1BB34F937D1CA /* BeatPad/Presentation/Library/LibraryViewModel.swift */,
+				C7AB73A35DA4502BC0BB7021 /* BeatPad/Presentation/Loop/LoopComponents.swift */,
+				EC8AC44E1FCE9F4562C71C67 /* BeatPad/Presentation/Loop/LoopEditorViewModel.swift */,
+				4762E82B21E299524D8BFA60 /* BeatPad/Presentation/Pads/ControlRowView.swift */,
+				FB48FE88C57DD78B74AA6A6F /* BeatPad/Presentation/Pads/PadGridView.swift */,
+				A8030CA5F9498CDE6CA78F9C /* BeatPad/Presentation/Pads/PadViewModel.swift */,
+				104D963F96B9DC7599B30767 /* BeatPad/Presentation/Pads/RecordingSheets.swift */,
+				90513C573B0FCB9A7372E03E /* BeatPad/Presentation/Sampler/SamplerSheetView.swift */,
+				2990584F4AD2C6A29C7B9D27 /* BeatPad/Presentation/Sampler/WaveformTrimView.swift */,
+				39A4B7F7DA6E943ACA44F7EC /* BeatPad/Presentation/Settings/SettingsComponents.swift */,
+				F0B1E673E9E2D405AB45C2FD /* BeatPad/Presentation/Settings/SettingsView.swift */,
+				974B88A434B6E10864861776 /* BeatPad/Presentation/Settings/SettingsViewModel.swift */,
+				14F006F8752A3F5C1C1725CF /* BeatPad/Presentation/Tracks/TracksView.swift */,
+				D37279FB3C074E6EE9451305 /* BeatPad/Presentation/Tracks/TracksViewModel.swift */,
 			);
-			path = BeatPad;
+			name = BeatPad;
+			sourceTree = "<group>";
+		};
+		ECCFD14D78ABF66D06088BBD /* BeatPadTests */ = {
+			isa = PBXGroup;
+			children = (
+				BC768EACE87289D02573CD8F /* AudioWavAndSamplerTests.swift */,
+				5B9DBEDAA359EC8882CA6A6F /* PackAndLessonRepositoryTests.swift */,
+				93FC73A11FF0B7C6DDCD9966 /* QuantizerAndTimingTests.swift */,
+			);
+			name = BeatPadTests;
 			sourceTree = "<group>";
 		};
 		9A00000A2900000100000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				9A0000072900000100000001 /* BeatPad.app */,
+				F5823FE6494C64D0294E9F32 /* BeatPadTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -84,6 +247,24 @@
 			productReference = 9A0000072900000100000001 /* BeatPad.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E8E3B3A93FB7209DFF37C030 /* BeatPadTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0AED142EC8B1A8CA1AD4DD90 /* Build configuration list for PBXNativeTarget "BeatPadTests" */;
+			buildPhases = (
+				D09BB15ACB6CA15F8C89C458 /* Sources */,
+				248B5A02F63F99595BFF5B2D /* Frameworks */,
+				52394AD00436135AC129D966 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				79172FB8813E64A68E7EEBFD /* PBXTargetDependency */,
+			);
+			name = BeatPadTests;
+			productName = BeatPadTests;
+			productReference = F5823FE6494C64D0294E9F32 /* BeatPadTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -99,6 +280,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				vi,
 				Base,
 			);
 			mainGroup = 9A0000082900000100000001;
@@ -107,12 +289,24 @@
 			projectRoot = "";
 			targets = (
 				9A0000022900000100000001 /* BeatPad */,
+				E8E3B3A93FB7209DFF37C030 /* BeatPadTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		9A0000062900000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5543AD00C87717E6E6B54EF5 /* samples in Resources */,
+				2BD69EAF9410F994E7097467 /* packs in Resources */,
+				83D4BA5E92878D5D0BD911E8 /* lessons in Resources */,
+				70CDD8EC9B20876F085261AC /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		52394AD00436135AC129D966 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -126,15 +320,83 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9A0000112900000100000001 /* BeatPadApp.swift in Sources */,
-				9A0000122900000100000001 /* AudioEngine.swift in Sources */,
-				9A0000132900000100000001 /* MainTabView.swift in Sources */,
-				9A0000142900000100000001 /* LaunchpadView.swift in Sources */,
-				9A0000152900000100000001 /* SequencerView.swift in Sources */,
+				F4E26ED045DEFCA7F4E41D1A /* BeatPadApp.swift in Sources */,
+				68956E5B4F1BC62DC773CB8A /* AudioEngine.swift in Sources */,
+				E8E4A372FE0E343115432B71 /* AudioEngineProtocol.swift in Sources */,
+				8837BE65A2F996F3B5B03A48 /* AudioRecordSampler.swift in Sources */,
+				4DF51CD368FB570D0B8D04E1 /* AudioRenderer.swift in Sources */,
+				1958567CFFD2CBA2C8B23151 /* MasterClock.swift in Sources */,
+				FC8181E9C4DA64B73659B93C /* Quantizer.swift in Sources */,
+				F6F18A11F53543145340AF9C /* StepTimingUtils.swift in Sources */,
+				1077428F830C86E048E351C4 /* WavUtils.swift in Sources */,
+				70C12662F2E24660FA4098F5 /* WaveformUtil.swift in Sources */,
+				148B6BD600AB356997FD52B0 /* BackupRestoreManager.swift in Sources */,
+				9C3800C0E53200C906391D61 /* CustomPackManager.swift in Sources */,
+				083AD114F958C980AC29681A /* LessonRepository.swift in Sources */,
+				3A3994C15AAFE2FACA8C5C5F /* PackRepository.swift in Sources */,
+				684AF05EE8CF923CD4C1CE93 /* TrackRepository.swift in Sources */,
+				DB6273072725CBE8234E9818 /* UserPreferencesRepository.swift in Sources */,
+				4AEB6FBE067D5470732D1E22 /* ZipArchive.swift in Sources */,
+				63D4A3C4DD94C0C6A369A889 /* AppConfig.swift in Sources */,
+				63FA41A594AD7900EE39C1F0 /* SequencerAndLessonModels.swift in Sources */,
+				BFD67C30B24FC9664AED1912 /* SoundPackModels.swift in Sources */,
+				6DD6117337AF07362DCC990F /* LaunchpadView.swift in Sources */,
+				D0488E929FD4230478C57DE1 /* MainTabView.swift in Sources */,
+				8D0DC4F96A9FD083836E0C96 /* SequencerView.swift in Sources */,
+				CA9C6242189EF683E5AED94F /* LearnView.swift in Sources */,
+				8A86860CB254750D689696E4 /* LearnViewModel.swift in Sources */,
+				CD3B57817A9B86A3266BEE05 /* LessonArenaView.swift in Sources */,
+				09A94FEC9986E4B6764F4054 /* LessonArenaViewModel.swift in Sources */,
+				09854B8608EDA2E4ACC7B4E3 /* LessonComponents.swift in Sources */,
+				F6B4FD1B5B39D49A7670E2A2 /* LibraryView.swift in Sources */,
+				B6BE524D138BBFB33F6BE0B6 /* LibraryViewModel.swift in Sources */,
+				5B7B22561FDECB1ADF44323E /* LoopComponents.swift in Sources */,
+				FA365E868070AC6D19E69F38 /* LoopEditorViewModel.swift in Sources */,
+				53DF15C6F12AC796E755AC18 /* ControlRowView.swift in Sources */,
+				9ED09DC554079F5725731D2E /* PadGridView.swift in Sources */,
+				835F38538EBA9249F9BBEC52 /* PadViewModel.swift in Sources */,
+				7CE33103B90A7E9E9101D6A6 /* RecordingSheets.swift in Sources */,
+				A9506006AF1D2E984E3C40ED /* SamplerSheetView.swift in Sources */,
+				6241D5FB9EE1231B0A5C6BC1 /* WaveformTrimView.swift in Sources */,
+				BADAA15B1A16E8415E878E01 /* SettingsComponents.swift in Sources */,
+				D4357EAF442D13FDB3115BCF /* SettingsView.swift in Sources */,
+				FACF5C78568964816CBF09BD /* SettingsViewModel.swift in Sources */,
+				D1B58B881085A7FEDC6F1128 /* TracksView.swift in Sources */,
+				7E7E40BB099665895EC084D3 /* TracksViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D09BB15ACB6CA15F8C89C458 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1CD41C5FC920C36CDDBC9783 /* AudioWavAndSamplerTests.swift in Sources */,
+				34A150710C0C9D33643889EE /* PackAndLessonRepositoryTests.swift in Sources */,
+				D95DB04DC75B6E34F21D54A6 /* QuantizerAndTimingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		79172FB8813E64A68E7EEBFD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A0000022900000100000001 /* BeatPad */;
+			targetProxy = CB6C1EF7AC672B531104452D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		64A56EB63D82794EC9359ED0 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6892A9B89F5610D21981E436 /* en */,
+				E723528610B06B25C52D2C63 /* vi */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		9A00000C2900000100000001 /* Debug */ = {
@@ -190,7 +452,6 @@
 		9A00000E2900000100000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -217,7 +478,6 @@
 		9A00000F2900000100000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -241,6 +501,42 @@
 			};
 			name = Release;
 		};
+		1BA36017F2ADCA458EED0B67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beatpad.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeatPad.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeatPad";
+			};
+			name = Debug;
+		};
+		E7FD22DA1E9F1617EE696CB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beatpad.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeatPad.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeatPad";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -258,6 +554,15 @@
 			buildConfigurations = (
 				9A00000E2900000100000001 /* Debug */,
 				9A00000F2900000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0AED142EC8B1A8CA1AD4DD90 /* Build configuration list for PBXNativeTarget "BeatPadTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BA36017F2ADCA458EED0B67 /* Debug */,
+				E7FD22DA1E9F1617EE696CB0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -16,50 +16,46 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
-      - name: Build with Xcode
+      - name: Build BeatPad Release App with Xcode
         run: |
           xcodebuild build \
             -project BeatPad.xcodeproj \
             -scheme BeatPad \
+            -configuration Release \
             -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
             CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
-      - name: Compile BeatPad iOS Executable with swiftc (Standalone Packaging)
+      - name: Run BeatPadTests on iOS Simulator
         run: |
-          mkdir -p build/BeatPad.app
-          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
-          echo "Using SDK at: $SDK_PATH"
-          swiftc -v -target arm64-apple-ios16.0 -sdk "$SDK_PATH" \
-            -framework SwiftUI \
-            -framework UIKit \
-            -framework AVFoundation \
-            -framework Foundation \
-            -framework Combine \
-            BeatPad/App/BeatPadApp.swift \
-            BeatPad/Core/AudioEngine.swift \
-            BeatPad/Presentation/MainTabView.swift \
-            BeatPad/Presentation/LaunchpadView.swift \
-            BeatPad/Presentation/SequencerView.swift \
-            -o build/BeatPad.app/BeatPad \
-            -emit-executable
-          ls -lh build/BeatPad.app/BeatPad
+          SIM_ID=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          echo "Using Simulator: $SIM_ID"
+          if [ -n "$SIM_ID" ]; then
+            xcodebuild test \
+              -project BeatPad.xcodeproj \
+              -scheme BeatPad \
+              -destination "id=$SIM_ID" \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO
+          fi
 
-      - name: Package Real IPA
+      - name: Package IPA for Sideloadly
         run: |
-          mkdir -p Payload/BeatPad.app
-          cp build/BeatPad.app/BeatPad Payload/BeatPad.app/
-          cp BeatPad/Info.plist Payload/BeatPad.app/Info.plist
-          echo "APPL????" > Payload/BeatPad.app/PkgInfo
-          if [ -d "BeatPad/samples" ]; then
-            cp -R BeatPad/samples Payload/BeatPad.app/
-          fi
-          if [ -d "BeatPad/en.lproj" ]; then
-            cp -R BeatPad/en.lproj Payload/BeatPad.app/
-          fi
-          if [ -d "BeatPad/vi.lproj" ]; then
-            cp -R BeatPad/vi.lproj Payload/BeatPad.app/
-          fi
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/BeatPad.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/BeatPad"
+          test -f "$APP_PATH/Info.plist"
+          test -d "$APP_PATH/samples"
+          test -d "$APP_PATH/packs"
+          test -d "$APP_PATH/lessons"
+          rm -rf Payload BeatPad_iOS.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/BeatPad.app
+          rm -rf Payload/BeatPad.app/_CodeSignature
+          echo -n "APPL????" > Payload/BeatPad.app/PkgInfo
           zip -r BeatPad_iOS.ipa Payload
           ls -lh BeatPad_iOS.ipa
 

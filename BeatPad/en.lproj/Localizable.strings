@@ -11,3 +11,44 @@
 "loop" = "Loop";
 "side_a" = "Side A";
 "side_b" = "Side B";
+
+"mode_sequencer" = "Sequencer";
+"swing_label" = "Swing";
+"metronome_label" = "Metronome";
+
+"packs_title" = "Sound Packs";
+"packs_subtitle" = "Original BeatPad Studio Kits";
+
+"learn_title" = "Learn Mode";
+"learn_subtitle" = "Follow the neon lights & master the rhythm";
+"start_lesson" = "Start Lesson";
+"hit_perfect" = "PERFECT!";
+"hit_good" = "GOOD";
+"hit_miss" = "MISS";
+"lesson_complete" = "Lesson Complete!";
+"retry" = "Retry";
+"continue_btn" = "Continue";
+
+"mic_sampler_title" = "Mic Beatbox Sampler";
+"mic_permission_needed" = "Microphone permission is required to record custom samples.";
+"grant_permission" = "Grant Permission";
+"mic_assign_to" = "Assign to Pad:";
+
+"tracks_title" = "My Tracks";
+"no_tracks_message" = "Tap the Red Record button on the pads to record your live beat sessions to lossless WAV.";
+"rename_track" = "Rename Track";
+"delete_track" = "Delete Track";
+"delete_confirm" = "Are you sure you want to delete this recording?";
+
+"settings_title" = "Settings";
+"latency_calibration" = "Audio Latency Calibration";
+"latency_desc" = "Calibrate audio playback offset to match your device speakers/headphones.";
+"test_click" = "Test Audio Click";
+"haptics_title" = "Haptic Feedback";
+"haptics_desc" = "Vibrate device on pad press";
+"language_title" = "Language";
+"about_title" = "About BeatPad";
+
+"cancel" = "Cancel";
+"save" = "Save";
+"delete" = "Delete";
