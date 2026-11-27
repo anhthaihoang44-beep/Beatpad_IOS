@@ -3,7 +3,7 @@ import AVFoundation
 import Combine
 
 /// Low-latency polyphonic audio engine backed by AVAudioEngine, preloaded PCM buffers, and a master beat clock.
-final class AudioEngine: ObservableObject, AudioEngineProtocol {
+final class AudioEngine: ObservableObject {
     static let shared = AudioEngine()
 
     @Published private(set) var isPreloaded = false
@@ -14,37 +14,17 @@ final class AudioEngine: ObservableObject, AudioEngineProtocol {
     @Published private(set) var isQuantizeEnabled = true
     @Published private(set) var currentSide: PackSide = .sideA
 
-    var isPreloadedPublisher: AnyPublisher<Bool, Never> { $isPreloaded.eraseToAnyPublisher() }
-    var activeLoopsPublisher: AnyPublisher<Set<Int>, Never> { $activeLoops.eraseToAnyPublisher() }
-    var pendingLoopsPublisher: AnyPublisher<Set<Int>, Never> { $pendingLoops.eraseToAnyPublisher() }
-    var currentBpmPublisher: AnyPublisher<Int, Never> { $currentBpm.eraseToAnyPublisher() }
-    var isMetronomeActivePublisher: AnyPublisher<Bool, Never> { $isMetronomeActive.eraseToAnyPublisher() }
-    var isQuantizeEnabledPublisher: AnyPublisher<Bool, Never> { $isQuantizeEnabled.eraseToAnyPublisher() }
-    var currentSidePublisher: AnyPublisher<PackSide, Never> { $currentSide.eraseToAnyPublisher() }
-
-    var currentBpmValue: Int { currentBpm }
-    var currentSideValue: PackSide { currentSide }
-    var isQuantizeEnabledValue: Bool { isQuantizeEnabled }
-
     private let engine = AVAudioEngine()
     private let varispeedNode = AVAudioUnitVarispeed()
-    private let renderFormat = AVAudioFormat(
-        commonFormat: .pcmFormatFloat32,
-        sampleRate: Double(AppConfig.sampleRate),
-        channels: 2,
-        interleaved: false
-    )!
-
+    private let renderFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(AppConfig.sampleRate), channels: 2, interleaved: false)!
     private var loopPlayers: [Int: AVAudioPlayerNode] = [:]
     private var oneShotPool: [AVAudioPlayerNode] = []
     private var nextOneShotVoice = 0
     private let oneShotPoolSize = 16
-
     private let metroHighPlayer = AVAudioPlayerNode()
     private let metroLowPlayer = AVAudioPlayerNode()
     private var metroHighBuffer: AVAudioPCMBuffer?
     private var metroLowBuffer: AVAudioPCMBuffer?
-
     private var buffersA: [Int: AVAudioPCMBuffer] = [:]
     private var buffersB: [Int: AVAudioPCMBuffer] = [:]
     private var currentPack: SoundPack?
@@ -252,18 +232,16 @@ final class AudioEngine: ObservableObject, AudioEngineProtocol {
     }
 
     func playMetronomeTick(isAccent: Bool) {
+        let path = isAccent ? "samples/metronome_high.wav" : "samples/metronome_low.wav"
         let buffer = stateQueue.sync { () -> AVAudioPCMBuffer? in
-            if isAccent {
-                if metroHighBuffer == nil, let url = AssetLocator.url(for: "samples/metronome_high.wav") {
-                    metroHighBuffer = PCMBufferDecoder.decode(url: url, targetFormat: renderFormat)
-                }
-                return metroHighBuffer
-            } else {
-                if metroLowBuffer == nil, let url = AssetLocator.url(for: "samples/metronome_low.wav") {
-                    metroLowBuffer = PCMBufferDecoder.decode(url: url, targetFormat: renderFormat)
-                }
-                return metroLowBuffer
+            let cached = isAccent ? metroHighBuffer : metroLowBuffer
+            if let cached { return cached }
+            guard let url = AssetLocator.url(for: path),
+                  let decoded = PCMBufferDecoder.decode(url: url, targetFormat: renderFormat) else {
+                return nil
             }
+            if isAccent { metroHighBuffer = decoded } else { metroLowBuffer = decoded }
+            return decoded
         }
         guard let buffer else { return }
         ensureEngineRunning()

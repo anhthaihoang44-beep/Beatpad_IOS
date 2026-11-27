@@ -30,36 +30,20 @@ protocol AudioEngineProtocol: AnyObject {
     func releaseEngine()
 }
 
-struct DecodedPackBuffers {
-    let buffersA: [Int: AVAudioPCMBuffer]
-    let buffersB: [Int: AVAudioPCMBuffer]
-    let metroHigh: AVAudioPCMBuffer?
-    let metroLow: AVAudioPCMBuffer?
+extension AudioEngine: AudioEngineProtocol {
+    var isPreloadedPublisher: AnyPublisher<Bool, Never> { $isPreloaded.eraseToAnyPublisher() }
+    var activeLoopsPublisher: AnyPublisher<Set<Int>, Never> { $activeLoops.eraseToAnyPublisher() }
+    var pendingLoopsPublisher: AnyPublisher<Set<Int>, Never> { $pendingLoops.eraseToAnyPublisher() }
+    var currentBpmPublisher: AnyPublisher<Int, Never> { $currentBpm.eraseToAnyPublisher() }
+    var isMetronomeActivePublisher: AnyPublisher<Bool, Never> { $isMetronomeActive.eraseToAnyPublisher() }
+    var isQuantizeEnabledPublisher: AnyPublisher<Bool, Never> { $isQuantizeEnabled.eraseToAnyPublisher() }
+    var currentSidePublisher: AnyPublisher<PackSide, Never> { $currentSide.eraseToAnyPublisher() }
+    var currentBpmValue: Int { currentBpm }
+    var currentSideValue: PackSide { currentSide }
+    var isQuantizeEnabledValue: Bool { isQuantizeEnabled }
 }
 
 enum PCMBufferDecoder {
-    static func preloadAll(pack: SoundPack, targetFormat: AVAudioFormat) async -> DecodedPackBuffers {
-        await Task.detached(priority: .userInitiated) {
-            var mapA: [Int: AVAudioPCMBuffer] = [:]
-            var mapB: [Int: AVAudioPCMBuffer] = [:]
-            for pad in pack.pads {
-                if let urlA = AssetLocator.url(for: pad.fileA),
-                   let bufA = decode(url: urlA, targetFormat: targetFormat) {
-                    mapA[pad.index] = bufA
-                }
-                if let urlB = AssetLocator.url(for: pad.fileB),
-                   let bufB = decode(url: urlB, targetFormat: targetFormat) {
-                    mapB[pad.index] = bufB
-                }
-            }
-            let high = AssetLocator.url(for: "samples/metronome_high.wav")
-                .flatMap { decode(url: $0, targetFormat: targetFormat) }
-            let low = AssetLocator.url(for: "samples/metronome_low.wav")
-                .flatMap { decode(url: $0, targetFormat: targetFormat) }
-            return DecodedPackBuffers(buffersA: mapA, buffersB: mapB, metroHigh: high, metroLow: low)
-        }.value
-    }
-
     static func decode(url: URL, targetFormat: AVAudioFormat) -> AVAudioPCMBuffer? {
         guard let file = try? AVAudioFile(forReading: url) else { return nil }
         let sourceFormat = file.processingFormat
