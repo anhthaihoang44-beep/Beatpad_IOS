@@ -7,14 +7,21 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+        run: |
+          if [ -d "/Applications/Xcode.app/Contents/Developer" ]; then
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          else
+            XCODE_PATH=$(find /Applications -maxdepth 1 -name "Xcode*.app" | sort -V | tail -n1)
+            sudo xcode-select -s "${XCODE_PATH}/Contents/Developer"
+          fi
+          xcodebuild -version
 
       - name: Build BeatPad Release App with Xcode
         run: |
@@ -30,7 +37,7 @@ jobs:
 
       - name: Run BeatPadTests on iOS Simulator
         run: |
-          SIM_ID=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "import sys,json; devs=[d for r in json.load(sys.stdin)['devices'].values() for d in r if d.get('isAvailable') and 'iPhone' in d.get('name','')]; print(devs[0]['udid'] if devs else '')")
           echo "Using Simulator: $SIM_ID"
           if [ -n "$SIM_ID" ]; then
             xcodebuild test \
