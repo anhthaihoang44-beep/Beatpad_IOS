@@ -11,6 +11,7 @@
 		2BD69EAF9410F994E7097467 /* packs in Resources */ = {isa = PBXBuildFile; fileRef = 9B4DEAAE18EB73EE000AFC3C /* packs */; };
 		83D4BA5E92878D5D0BD911E8 /* lessons in Resources */ = {isa = PBXBuildFile; fileRef = CAF3C99E38A01FA7E71DE209 /* lessons */; };
 		70CDD8EC9B20876F085261AC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 64A56EB63D82794EC9359ED0 /* Localizable.strings */; };
+		A1B2C3D4E5F6000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000100000002 /* Assets.xcassets */; };
 		F4E26ED045DEFCA7F4E41D1A /* BeatPadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD6EDF4E0D38377DF355838 /* BeatPadApp.swift */; };
 		68956E5B4F1BC62DC773CB8A /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5976F7F4D6383DFEAEC0671B /* AudioEngine.swift */; };
 		E8E4A372FE0E343115432B71 /* AudioEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A650466F3697A6D9738536 /* AudioEngineProtocol.swift */; };
@@ -76,6 +77,7 @@
 		3ACDFC769F5C28CC9768F152 /* samples */ = {isa = PBXFileReference; lastKnownFileType = folder; name = samples; path = BeatPad/samples; sourceTree = "<group>"; };
 		9B4DEAAE18EB73EE000AFC3C /* packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = packs; path = BeatPad/packs; sourceTree = "<group>"; };
 		CAF3C99E38A01FA7E71DE209 /* lessons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lessons; path = BeatPad/lessons; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000100000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = BeatPad/Assets.xcassets; sourceTree = "<group>"; };
 		6892A9B89F5610D21981E436 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = BeatPad/en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E723528610B06B25C52D2C63 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = BeatPad/vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BDD6EDF4E0D38377DF355838 /* BeatPadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BeatPadApp.swift; path = BeatPad/App/BeatPadApp.swift; sourceTree = "<group>"; };
@@ -161,6 +163,7 @@
 				3ACDFC769F5C28CC9768F152 /* samples */,
 				9B4DEAAE18EB73EE000AFC3C /* packs */,
 				CAF3C99E38A01FA7E71DE209 /* lessons */,
+				A1B2C3D4E5F6000100000002 /* Assets.xcassets */,
 				BDD6EDF4E0D38377DF355838 /* BeatPad/App/BeatPadApp.swift */,
 				5976F7F4D6383DFEAEC0671B /* BeatPad/Core/Audio/AudioEngine.swift */,
 				85A650466F3697A6D9738536 /* BeatPad/Core/Audio/AudioEngineProtocol.swift */,
@@ -303,6 +306,7 @@
 				2BD69EAF9410F994E7097467 /* packs in Resources */,
 				83D4BA5E92878D5D0BD911E8 /* lessons in Resources */,
 				70CDD8EC9B20876F085261AC /* Localizable.strings in Resources */,
+				A1B2C3D4E5F6000100000001 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

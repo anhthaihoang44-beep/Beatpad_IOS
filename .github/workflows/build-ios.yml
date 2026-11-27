@@ -58,6 +58,9 @@ jobs:
           test -d "$APP_PATH/samples"
           test -d "$APP_PATH/packs"
           test -d "$APP_PATH/lessons"
+          test -f "$APP_PATH/Assets.car"
+          ls -lh "$APP_PATH"/AppIcon*.png
+          plutil -p "$APP_PATH/Info.plist" | grep -E "CFBundleIcon|AppIcon"
           rm -rf Payload BeatPad_iOS.ipa
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/BeatPad.app
